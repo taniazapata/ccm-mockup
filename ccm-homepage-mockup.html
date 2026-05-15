@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Children's Creativity Museum — Homepage Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --coral: #FF5C4D;
+    --coral-dark: #E04030;
+    --teal: #1FB8B0;
+    --teal-dark: #128A85;
+    --yellow: #FFD23F;
+    --pink: #FF7AB6;
+    --purple: #7C5CFF;
+    --green: #4FCB7F;
+    --cream: #FFF7EE;
+    --paper: #FFFDF8;
+    --ink: #15131E;
+    --muted: #5C5868;
+    --border: #EDE6D9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== Top Bar ===== */
+  .topbar {
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 13px;
+    padding: 10px 0;
+  }
+  .topbar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .topbar a { opacity: 0.85; transition: opacity 0.2s; }
+  .topbar a:hover { opacity: 1; }
+  .topbar .left, .topbar .right { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .topbar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; }
+
+  /* ===== Header / Nav ===== */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  header.main {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  header.main .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
+  .logo {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800; font-size: 22px;
+    letter-spacing: -0.03em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--coral);
+    border-radius: 12px;
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px;
+  }
+  .logo-mark::after {
+    content: ''; position: absolute; width: 14px; height: 14px;
+    background: var(--yellow); border-radius: 50%;
+    top: -6px; right: -6px;
+  }
+  nav.primary ul { display: flex; gap: 32px; list-style: none; }
+  nav.primary a {
+    font-weight: 500; font-size: 15px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.2s;
+  }
+  nav.primary a:hover { color: var(--coral); }
+  nav.primary a::after {
+    content: ''; position: absolute; left: 0; bottom: 2px;
+    width: 0; height: 2px; background: var(--coral);
+    transition: width 0.2s;
+  }
+  nav.primary a:hover::after { width: 100%; }
+  .header-cta { display: flex; gap: 12px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600; font-size: 15px;
+    border: none; cursor: pointer;
+    transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--coral); color: white; }
+  .btn-primary:hover { background: var(--coral-dark); transform: translateY(-1px); }
+  .btn-secondary { background: var(--ink); color: white; }
+  .btn-secondary:hover { background: #2a2733; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: white; }
+  .btn-lg { padding: 16px 28px; font-size: 16px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--cream);
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.9); }
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 96px);
+    margin-bottom: 24px;
+  }
+  .hero h1 .word { display: inline-block; }
+  .hero h1 .word:nth-child(1) { color: var(--coral); }
+  .hero h1 .word:nth-child(2) { color: var(--teal); }
+  .hero h1 .word:nth-child(3) { color: var(--purple); }
+  .hero p.lede {
+    font-size: 20px; color: var(--muted);
+    max-width: 480px; margin-bottom: 32px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .price-note { font-size: 14px; color: var(--muted); }
+
+  /* Hero visual: layered playful illustration */
+  .hero-visual {
+    aspect-ratio: 1 / 1;
+    position: relative;
+  }
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(0);
+  }
+  .blob-1 { width: 70%; height: 70%; background: var(--coral); top: 0; right: 0; }
+  .blob-2 { width: 45%; height: 45%; background: var(--yellow); bottom: 10%; left: 0; }
+  .blob-3 { width: 35%; height: 35%; background: var(--teal); top: 40%; right: 10%; }
+  .blob-4 { width: 25%; height: 25%; background: var(--pink); top: 10%; left: 25%; }
+  .photo-card {
+    position: absolute; background: white;
+    border-radius: 20px; padding: 12px;
+    box-shadow: 0 24px 48px rgba(21,19,30,0.18);
+    transform: rotate(-4deg);
+  }
+  .photo-card .ph {
+    width: 100%; aspect-ratio: 4/5;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFB347, #FF5C4D);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+  }
+  .photo-card.pc1 { top: 8%; left: 8%; width: 50%; transform: rotate(-6deg); }
+  .photo-card.pc1 .ph { background: linear-gradient(135deg, #1FB8B0, #7C5CFF); }
+  .photo-card.pc2 { bottom: 4%; right: 4%; width: 45%; transform: rotate(5deg); }
+  .photo-card.pc2 .ph { background: linear-gradient(135deg, #FFD23F, #FF7AB6); }
+  .sticker {
+    position: absolute; background: white;
+    border-radius: 999px; padding: 10px 18px;
+    font-weight: 700; font-size: 14px;
+    box-shadow: 0 8px 24px rgba(21,19,30,0.12);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sticker.s1 { top: 50%; left: -8px; transform: rotate(-10deg); background: var(--yellow); }
+  .sticker.s2 { bottom: 24%; left: 36%; transform: rotate(8deg); background: var(--green); color: white; }
+
+  /* ===== Trust Strip ===== */
+  .trust-strip {
+    background: var(--ink); color: white;
+    padding: 28px 0;
+  }
+  .trust-strip .wrap {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 15px;
+  }
+  .trust-item .num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 32px; font-weight: 800;
+    color: var(--yellow); line-height: 1;
+  }
+  .trust-item small { display: block; color: rgba(255,255,255,0.7); font-size: 13px; }
+  .trust-badge {
+    background: var(--yellow); color: var(--ink);
+    padding: 10px 18px; border-radius: 12px;
+    font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .trust-badge .star { font-size: 18px; }
+
+  /* ===== Section Defaults ===== */
+  section.block { padding: 100px 0; }
+  .section-head { margin-bottom: 56px; max-width: 700px; }
+  .section-head .kicker {
+    color: var(--coral); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-size: 13px; margin-bottom: 12px;
+    display: block;
+  }
+  .section-head h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    margin-bottom: 16px;
+  }
+  .section-head p {
+    font-size: 18px; color: var(--muted);
+  }
+
+  /* ===== Exhibits Grid ===== */
+  .exhibits-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px; gap: 32px; flex-wrap: wrap;
+  }
+  .exhibits-head .left { max-width: 700px; }
+  .exhibits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .exhibit-card {
+    background: white; border-radius: 24px;
+    overflow: hidden; border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .exhibit-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(21,19,30,0.08); }
+  .exhibit-card .image {
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    position: relative;
+  }
+  .exhibit-card .image::after {
+    content: attr(data-label);
+    position: absolute; bottom: 16px; left: 16px;
+    background: rgba(255,255,255,0.95);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    font-family: 'Inter', sans-serif;
+  }
+  .exhibit-card.c1 .image { background: linear-gradient(135deg, var(--coral), var(--pink)); }
+  .exhibit-card.c2 .image { background: linear-gradient(135deg, var(--teal), var(--purple)); }
+  .exhibit-card.c3 .image { background: linear-gradient(135deg, var(--yellow), var(--coral)); }
+  .exhibit-card.c4 .image { background: linear-gradient(135deg, var(--green), var(--teal)); }
+  .exhibit-card.c5 .image { background: linear-gradient(135deg, var(--purple), var(--pink)); }
+  .exhibit-card.c6 .image { background: linear-gradient(135deg, var(--ink), var(--purple)); }
+  .exhibit-card .body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .exhibit-card h3 { font-size: 22px; margin-bottom: 8px; }
+  .exhibit-card p { color: var(--muted); font-size: 15px; margin-bottom: 16px; flex: 1; }
+  .exhibit-card .more {
+    color: var(--coral); font-weight: 600; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .exhibit-card .more::after { content: '→'; transition: transform 0.2s; }
+  .exhibit-card:hover .more::after { transform: translateX(4px); }
+
+  /* ===== Plan Your Visit ===== */
+  .visit-section { background: var(--cream); }
+  .visit-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .visit-card {
+    background: white; border-radius: 20px;
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .visit-card:hover { transform: translateY(-4px); }
+  .visit-card .icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .vc1 .icon { background: rgba(255,92,77,0.12); color: var(--coral); }
+  .vc2 .icon { background: rgba(31,184,176,0.14); color: var(--teal); }
+  .vc3 .icon { background: rgba(124,92,255,0.12); color: var(--purple); }
+  .vc4 .icon { background: rgba(255,210,63,0.2); color: #B8800B; }
+  .visit-card h3 { font-size: 20px; margin-bottom: 8px; }
+  .visit-card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .visit-card .link { font-weight: 600; font-size: 14px; color: var(--ink); border-bottom: 2px solid var(--yellow); padding-bottom: 2px; }
+
+  /* ===== Ways to Play (Birthdays, Groups, Rentals) ===== */
+  .ways-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .way-card {
+    border-radius: 28px; overflow: hidden;
+    position: relative; aspect-ratio: 4/5;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 36px; color: white;
+    transition: transform 0.3s;
+    cursor: pointer;
+  }
+  .way-card:hover { transform: translateY(-6px) scale(1.01); }
+  .way-card.w1 { background: linear-gradient(180deg, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.7)), linear-gradient(135deg, var(--pink), var(--coral)); }
+  .way-card.w2 { background: linear-gradient(180deg, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.7)), linear-gradient(135deg, var(--teal), var(--purple)); }
+  .way-card.w3 { background: linear-gradient(180deg, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.7)), linear-gradient(135deg, var(--yellow), var(--coral)); }
+  .way-card .tag {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+    padding: 6px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    position: absolute; top: 28px; left: 28px;
+  }
+  .way-card h3 { font-size: 32px; margin-bottom: 10px; }
+  .way-card p { font-size: 15px; opacity: 0.9; margin-bottom: 20px; }
+  .way-card .arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: white; color: var(--ink);
+    font-weight: 700;
+    align-self: flex-end;
+    position: absolute; bottom: 28px; right: 28px;
+    transition: transform 0.2s;
+  }
+  .way-card:hover .arrow { transform: translateX(4px); }
+
+  /* ===== Membership Band ===== */
+  .membership-band {
+    background: var(--ink);
+    color: white;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .membership-band::before {
+    content: ''; position: absolute;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: var(--coral); opacity: 0.2;
+    top: -200px; right: -100px;
+    filter: blur(60px);
+  }
+  .membership-band::after {
+    content: ''; position: absolute;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: var(--teal); opacity: 0.2;
+    bottom: -200px; left: -100px;
+    filter: blur(60px);
+  }
+  .membership-band .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .membership-band .kicker { color: var(--yellow); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; margin-bottom: 16px; display: block; }
+  .membership-band h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 20px; }
+  .membership-band p { font-size: 18px; opacity: 0.85; margin-bottom: 32px; max-width: 520px; }
+  .member-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-yellow:hover { background: #ffd000; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.3); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+  .member-benefits {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 32px;
+  }
+  .member-benefits h4 { font-size: 18px; margin-bottom: 20px; color: var(--yellow); font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; font-size: 13px; }
+  .member-benefits ul { list-style: none; }
+  .member-benefits li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .member-benefits li:last-child { border-bottom: none; }
+  .member-benefits li::before {
+    content: '✓'; width: 24px; height: 24px;
+    background: var(--green); border-radius: 50%;
+    color: white; font-weight: 700; font-size: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ===== Whats Happening ===== */
+  .news-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .news-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .news-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(21,19,30,0.06); }
+  .news-card .img {
+    aspect-ratio: 16/10;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .n1 .img { background: linear-gradient(135deg, #FFD23F, #FF7AB6); }
+  .n2 .img { background: linear-gradient(135deg, #1FB8B0, #4FCB7F); }
+  .n3 .img { background: linear-gradient(135deg, #7C5CFF, #FF5C4D); }
+  .news-card .body { padding: 24px; }
+  .news-card .tag {
+    display: inline-block;
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 6px;
+    background: var(--cream); color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .news-card h3 { font-size: 20px; margin-bottom: 8px; line-height: 1.2; }
+  .news-card .date { font-size: 13px; color: var(--muted); }
+
+  /* ===== Mission / Community ===== */
+  .mission-section { background: var(--cream); }
+  .mission-section .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+  .mission-text .kicker { color: var(--coral); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 13px; margin-bottom: 16px; display: block; }
+  .mission-text h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px; }
+  .mission-text blockquote {
+    font-size: 22px; color: var(--ink);
+    border-left: 4px solid var(--coral);
+    padding-left: 24px; margin: 24px 0;
+    font-weight: 500;
+  }
+  .mission-text p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+  .mission-visual {
+    aspect-ratio: 5/4;
+    border-radius: 28px; overflow: hidden;
+    position: relative;
+    background: linear-gradient(135deg, var(--teal), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+  }
+  .mission-visual .pill {
+    position: absolute; top: 24px; left: 24px;
+    background: white; color: var(--ink);
+    padding: 10px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 13px;
+  }
+  .mission-visual .big {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 100px; font-weight: 800;
+    line-height: 1;
+  }
+  .mission-visual .lab { font-size: 16px; opacity: 0.9; margin-top: 8px; }
+
+  /* ===== Newsletter ===== */
+  .newsletter {
+    padding: 80px 0;
+    text-align: center;
+  }
+  .newsletter h2 { font-size: clamp(32px, 4vw, 44px); margin-bottom: 12px; }
+  .newsletter p { color: var(--muted); margin-bottom: 28px; font-size: 17px; }
+  .newsletter form {
+    max-width: 480px; margin: 0 auto;
+    display: flex; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px;
+  }
+  .newsletter input {
+    flex: 1; border: none; outline: none;
+    padding: 12px 20px; font-size: 15px;
+    background: transparent; font-family: inherit;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.75);
+    padding: 80px 0 40px;
+  }
+  footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 48px; }
+  footer .brand h4 { color: white; font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; margin-bottom: 16px; }
+  footer .brand p { font-size: 14px; margin-bottom: 24px; max-width: 280px; }
+  footer h5 { color: white; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; }
+  footer ul { list-style: none; }
+  footer ul li { padding: 6px 0; }
+  footer ul a { font-size: 14px; transition: color 0.2s; }
+  footer ul a:hover { color: var(--yellow); }
+  .socials { display: flex; gap: 12px; }
+  .socials a {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; color: white;
+    transition: background 0.2s;
+  }
+  .socials a:hover { background: var(--coral); }
+  .legal {
+    margin-top: 60px; padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    font-size: 13px;
+  }
+
+  /* ===== Annotations panel ===== */
+  .annotations {
+    position: fixed; bottom: 20px; right: 20px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px 20px;
+    box-shadow: 0 20px 40px rgba(21,19,30,0.15);
+    font-size: 13px; z-index: 100;
+    max-width: 280px;
+  }
+  .annotations strong { display: block; margin-bottom: 6px; color: var(--coral); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .annotations .note { color: var(--muted); }
+  .annotations button {
+    background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: 18px;
+    position: absolute; top: 6px; right: 10px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px) {
+    .wrap { padding: 0 24px; }
+    nav.primary { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { aspect-ratio: 4/3; max-width: 500px; }
+    .exhibits-grid { grid-template-columns: repeat(2, 1fr); }
+    .visit-grid { grid-template-columns: repeat(2, 1fr); }
+    .ways-grid { grid-template-columns: 1fr; }
+    .membership-band .wrap { grid-template-columns: 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .mission-section .wrap { grid-template-columns: 1fr; gap: 40px; }
+    footer .wrap { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .topbar .left .hide-sm { display: none; }
+  }
+  @media (max-width: 600px) {
+    section.block { padding: 60px 0; }
+    .exhibits-grid { grid-template-columns: 1fr; }
+    .visit-grid { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+    .header-cta .btn-outline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top utility bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <span><span class="dot"></span>Open today · 10am–4pm</span>
+      <span class="hide-sm">221 Fourth St, San Francisco</span>
+      <a href="#" class="hide-sm">(415) 820-3320</a>
+    </div>
+    <div class="right">
+      <a href="#">Accessibility</a>
+      <a href="#">Group Visits</a>
+      <a href="#">Donate</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main header -->
+<header class="main">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <span class="logo-mark">✦</span>
+      <span>Children's Creativity Museum</span>
+    </a>
+    <nav class="primary">
+      <ul>
+        <li><a href="#">Visit</a></li>
+        <li><a href="#">Exhibits</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="#" class="btn btn-outline">Become a Member</a>
+      <a href="#" class="btn btn-primary">Get Tickets</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Best Children's Museum · Best of the Bay 2025</span>
+      <h1>
+        <span class="word">Imagine.</span>
+        <span class="word">Create.</span>
+        <span class="word">Share.</span>
+      </h1>
+      <p class="lede">A hands-on museum in downtown San Francisco where kids build creative confidence through art, design, and play.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn btn-primary btn-lg">Plan Your Visit</a>
+        <a href="#" class="btn btn-outline btn-lg">Get Tickets · $20</a>
+        <span class="price-note">FREE for members & Museums for All</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+      <div class="photo-card pc1"><div class="ph">🎨</div></div>
+      <div class="photo-card pc2"><div class="ph">🎬</div></div>
+      <div class="sticker s1">✨ 25+ years of play</div>
+      <div class="sticker s2">🎉 10 exhibits</div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="trust-strip">
+  <div class="wrap">
+    <div class="trust-badge"><span class="star">★</span> Best of the Bay 2025</div>
+    <div class="trust-item">
+      <span class="num">25+</span>
+      <span>Years of hands-on learning<br><small>Founded as Zeum in the 1990s</small></span>
+    </div>
+    <div class="trust-item">
+      <span class="num">10</span>
+      <span>Interactive exhibits<br><small>Across two playful floors</small></span>
+    </div>
+    <div class="trust-item">
+      <span class="num">501(c)(3)</span>
+      <span>Nonprofit community museum<br><small>Tax ID 94-3178735</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- Exhibits -->
+<section class="block">
+  <div class="wrap">
+    <div class="exhibits-head">
+      <div class="left">
+        <span class="kicker">What's Inside</span>
+        <h2>Two floors. Endless ways to play.</h2>
+        <p style="color: var(--muted); font-size: 18px; margin-top: 16px;">From stop-motion animation to a community garden, every exhibit at CCM invites kids to design, build, and make something they're proud of.</p>
+      </div>
+      <a href="#" class="btn btn-outline">See all 10 exhibits →</a>
+    </div>
+    <div class="exhibits-grid">
+      <article class="exhibit-card c1">
+        <div class="image" data-label="Ages 4+">🎬</div>
+        <div class="body">
+          <h3>Animation Studio</h3>
+          <p>Bring characters to life with hands-on stop-motion animation tools used by real filmmakers.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+      <article class="exhibit-card c2">
+        <div class="image" data-label="All ages">🏗️</div>
+        <div class="body">
+          <h3>Build the Change</h3>
+          <p>Design the future of San Francisco one LEGO® brick at a time in our largest collaborative exhibit.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+      <article class="exhibit-card c3">
+        <div class="image" data-label="Ages 2–6">🐾</div>
+        <div class="body">
+          <h3>Lil' Critter City</h3>
+          <p>A whimsical early-childhood play space where the youngest visitors lead the adventure.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+      <article class="exhibit-card c4">
+        <div class="image" data-label="Ages 3+">🎵</div>
+        <div class="body">
+          <h3>Making Music Studio</h3>
+          <p>Mix beats, play instruments, and produce your own song in our family-friendly recording studio.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+      <article class="exhibit-card c5">
+        <div class="image" data-label="Ages 5+">📦</div>
+        <div class="body">
+          <h3>Mystery Box Challenge</h3>
+          <p>Open the box. Tackle the prompt. Invent something only you could've made — and share it with the room.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+      <article class="exhibit-card c6">
+        <div class="image" data-label="Ages 4+">🏎️</div>
+        <div class="body">
+          <h3>Track Makers</h3>
+          <p>Design custom race tracks, build a car, and put it to the test against your friends' creations.</p>
+          <a href="#" class="more">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Plan Your Visit -->
+<section class="block visit-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Plan Your Visit</span>
+      <h2>Everything you need to know before you come.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="visit-card vc1">
+        <div class="icon">🕒</div>
+        <h3>Hours</h3>
+        <p>Open Thursday – Sunday<br>10am – 4pm</p>
+        <a href="#" class="link">See full calendar</a>
+      </div>
+      <div class="visit-card vc2">
+        <div class="icon">🎟️</div>
+        <h3>Admission</h3>
+        <p>$20 for everyone age 1+<br>Free for members</p>
+        <a href="#" class="link">Buy tickets</a>
+      </div>
+      <div class="visit-card vc3">
+        <div class="icon">📍</div>
+        <h3>Getting Here</h3>
+        <p>221 Fourth Street<br>Yerba Buena Gardens, SF</p>
+        <a href="#" class="link">Directions & parking</a>
+      </div>
+      <div class="visit-card vc4">
+        <div class="icon">♿</div>
+        <h3>Accessibility</h3>
+        <p>Stroller-friendly, sensory-aware, and Museums for All welcome.</p>
+        <a href="#" class="link">Accommodations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ways to play -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">More Ways to Play</span>
+      <h2>Bring everyone you love.</h2>
+      <p>Birthday parties, school field trips, and after-hours events — CCM is built for big moments and bigger smiles.</p>
+    </div>
+    <div class="ways-grid">
+      <a href="#" class="way-card w1">
+        <span class="tag">Celebrate</span>
+        <h3>Birthday Parties</h3>
+        <p>Two hours of museum magic, dedicated party space, and a guided creative activity.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#" class="way-card w2">
+        <span class="tag">Schools</span>
+        <h3>Field Trips & Groups</h3>
+        <p>Hands-on learning aligned with creative thinking standards. Book your class today.</p>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#" class="way-card w3">
+        <span class="tag">Private Events</span>
+        <h3>Host at CCM</h3>
+        <p>Steps from Moscone. Buy out the museum or host in our theater for an unforgettable event.</p>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Membership band -->
+<section class="membership-band">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Become a Member</span>
+      <h2>Visit free, year-round.</h2>
+      <p>Memberships start at $115/year and unlock unlimited visits, exclusive member mornings, and reciprocal admission to 350+ children's museums across the country.</p>
+      <div class="member-ctas">
+        <a href="#" class="btn btn-yellow btn-lg">Become a Member</a>
+        <a href="#" class="btn btn-ghost btn-lg">Other Ways to Give</a>
+      </div>
+    </div>
+    <div class="member-benefits">
+      <h4>Member Perks</h4>
+      <ul>
+        <li>Unlimited free admission</li>
+        <li>Members-only early hours</li>
+        <li>Discounts on parties & camps</li>
+        <li>Reciprocal access at 350+ museums</li>
+        <li>Tax-deductible contribution</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- What's Happening -->
+<section class="block">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">What's Happening</span>
+      <h2>Now playing at CCM.</h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card n1">
+        <div class="img">🎭</div>
+        <div class="body">
+          <span class="tag">Theater</span>
+          <h3>Pete the Cat — Live on Stage</h3>
+          <span class="date">Weekends · Through July 2026</span>
+        </div>
+      </article>
+      <article class="news-card n2">
+        <div class="img">🌱</div>
+        <div class="body">
+          <span class="tag">Community</span>
+          <h3>Spring in the Community Garden</h3>
+          <span class="date">Drop in · Saturdays at 11am</span>
+        </div>
+      </article>
+      <article class="news-card n3">
+        <div class="img">🎨</div>
+        <div class="body">
+          <span class="tag">Member Event</span>
+          <h3>Family Art Night — Free for Members</h3>
+          <span class="date">Friday, June 6 · 6–8pm</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Mission / Community -->
+<section class="block mission-section">
+  <div class="wrap">
+    <div class="mission-text">
+      <span class="kicker">Our Mission</span>
+      <h2>We nurture creativity and collaboration in every child.</h2>
+      <blockquote>"When our community gathers to play, creativity and collaboration follow — regardless of race, ethnicity, religion, or income."</blockquote>
+      <p>CCM sits in the heart of SOMA Pilipinas, one of California's 14 cultural districts, and we serve families from every corner of the Bay Area. Every ticket and donation directly funds the play-based learning programs that make this possible.</p>
+      <a href="#" class="btn btn-outline" style="margin-top: 16px;">Read our story</a>
+    </div>
+    <div class="mission-visual">
+      <span class="pill">Our Impact</span>
+      <div style="text-align: center;">
+        <div class="big">85,000+</div>
+        <div class="lab">visitors served each year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="wrap">
+    <h2>Stay in the loop.</h2>
+    <p>New exhibits, family events, and member perks — straight to your inbox.</p>
+    <form onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').innerText='Subscribed ✓';">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <h4>✦ Children's Creativity Museum</h4>
+      <p>A nonprofit hands-on museum in San Francisco's Yerba Buena Gardens. Building creative confidence in every child since 1998.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div>
+      <h5>Visit</h5>
+      <ul>
+        <li><a href="#">Hours & Admission</a></li>
+        <li><a href="#">Directions</a></li>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Group Visits</a></li>
+        <li><a href="#">Yerba Buena Guide</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#">All Exhibits</a></li>
+        <li><a href="#">Theater</a></li>
+        <li><a href="#">Community Garden</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Become a Member</a></li>
+        <li><a href="#">Donate</a></li>
+        <li><a href="#">Corporate Partners</a></li>
+        <li><a href="#">Volunteer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li>221 Fourth St<br>San Francisco, CA 94103</li>
+        <li><a href="#">(415) 820-3320</a></li>
+        <li><a href="#">info@creativity.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="legal">
+      <span>© 2026 Children's Creativity Museum · 501(c)(3) nonprofit · Tax ID 94-3178735</span>
+      <div style="display: flex; gap: 24px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Press</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating annotation -->
+<div class="annotations" id="anno">
+  <button onclick="document.getElementById('anno').style.display='none'">×</button>
+  <strong>Mockup notes</strong>
+  <div class="note">Image placeholders are colored blocks — real photos of kids, exhibits, and the space would go here. Built as a single static file for preview; production version would be implemented as a WordPress block theme.</div>
+</div>
+
+</body>
+</html>
